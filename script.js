@@ -80,7 +80,7 @@ async function loadPosts() {
         const a = document.createElement('a'); a.className='news-tile'; a.href=postLink(post);
         const tag=document.createElement('span');tag.textContent=`${dateLabel(post.date)} / ${post.category || 'News'}`;
         const title=document.createElement('h3');title.textContent=post.title;
-        const more=document.createElement('span');more.textContent='Read story ↗';
+        const more=document.createElement('span');more.textContent='Read story ';
         a.append(tag,title,more);latest.append(a);
       });
     }
@@ -109,7 +109,7 @@ async function loadPosts() {
           const category=document.createElement('span');category.className='category';category.textContent=post.category || 'News';
           const title=document.createElement('h3');title.textContent=post.title;
           const excerpt=document.createElement('p');excerpt.textContent=post.excerpt || '';
-          const arrow=document.createElement('span');arrow.className='arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='↗';
+          const arrow=document.createElement('span');arrow.className='arrow';arrow.setAttribute('aria-hidden','true');arrow.textContent='';
           group.append(category,title,excerpt);a.append(time,group,arrow);archive.append(a);
         });
         if (!valid.length) archive.textContent='No updates have been published yet.';
@@ -156,30 +156,52 @@ if (discordButtons.length) {
   modal.innerHTML = `<div class="discord-backdrop" data-discord-close></div>
     <div class="discord-panel" role="dialog" aria-modal="true" aria-labelledby="discord-title">
       <button class="discord-close" type="button" aria-label="Close Discord invitation" data-discord-close>×</button>
-      <img class="modal-logo" src="Logo.png" alt="Monsta Melodic">
-      <h2 id="discord-title">THE MONSTER CAVE AWAITS.</h2>
-      <p>Come hang out, follow announcements and meet the Monsta Melodic community.</p>
-      <a class="button dark" href="${discordInvite}" target="_blank" rel="noopener">Join our Discord <span>↗</span></a>
-      <button class="discord-later" type="button" data-discord-close>Maybe later</button>
+      <div class="winner-border" aria-hidden="true">Winner! Winner! Winner! Winner! Winner! Winner!</div>
+      <div class="winner-copy">
+        <h2 id="discord-title" class="winner-rainbow">CONGRATULATIONS!!!!</h2>
+        <p class="winner-won">YOU WON!!!!!</p>
+        <p class="winner-joke">THIS is <strong>NOT</strong> a JOKE!</p>
+        <p class="winner-visitor">you are MonstaMelodic's<br><strong>1,000,000th visitor!!!!!!!</strong></p>
+        <p class="winner-access">YOU HAVE OWN EXCLUSIVE ACCESS TO<br><strong>OUR DISCORD!!!!!</strong></p>
+        <span class="winner-arrow" aria-hidden="true">⬇</span>
+        <a class="winner-join" href="${discordInvite}" target="_blank" rel="noopener noreferrer">JOIN US!!!!</a>
+        <p class="winner-threat">OR.... OR...... <em>suffer....</em><br><strong>MUAHAAHHAHAHAH!!!!</strong></p>
+        <button class="discord-later" type="button" data-discord-close>NO I HATE KAIGAI IDOLS GRRRR GRRR GRR!!!</button>
+      </div>
+      <div class="winner-border" aria-hidden="true">Winner! Winner! Winner! Winner! Winner! Winner!</div>
     </div>`;
   document.body.append(modal);
   let returnFocus = null;
-  const markSeen = () => { try { sessionStorage.setItem('monstaDiscordSeen', '1'); } catch {} };
-  const wasSeen = () => { try { return sessionStorage.getItem('monstaDiscordSeen') === '1'; } catch { return false; } };
+  let invitationSeen = false;
+  const markSeen = () => { invitationSeen = true; };
+  const wasSeen = () => invitationSeen;
   const close = () => {
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('modal-open');
-    if (returnFocus) returnFocus.focus();
+    if (returnFocus?.isConnected) returnFocus.focus();
   };
   const open = (trigger) => {
+    clearTimeout(invitationTimer);
     markSeen();
-    returnFocus = trigger || null;
+    returnFocus = trigger || document.activeElement;
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
     modal.querySelector('.discord-close').focus();
   };
+  // Start the home-page invitation only after a visitor interacts; once per page load.
+  let invitationTimer;
+  if (document.querySelector('#home') && !wasSeen()) {
+    const interactions = ['pointerdown', 'pointermove', 'scroll', 'keydown', 'touchstart'];
+    const beginInvitation = () => {
+      interactions.forEach(type => window.removeEventListener(type, beginInvitation));
+      invitationTimer = setTimeout(() => {
+        if (!wasSeen() && !document.hidden) open();
+      }, 3500);
+    };
+    interactions.forEach(type => window.addEventListener(type, beginInvitation, {passive:true}));
+  }
   discordButtons.forEach(button => button.addEventListener('click', event => {
     event.preventDefault();
     open(button);
@@ -195,11 +217,7 @@ if (discordButtons.length) {
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     }
   });
-  if (document.querySelector('.hero') && !wasSeen()) {
-    window.addEventListener('load', () => setTimeout(() => {
-      if (!wasSeen() && !document.hidden) open(null);
-    }, 4400), {once:true});
-  }
+
 }
 
 // Gentle entrance as sections come into view; content stays visible without JS.
@@ -212,3 +230,50 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   }, {threshold:.08});
   items.forEach(item => observer.observe(item));
 }
+
+
+// Color aura follows mouse movement only; no persistent animation loop.
+(() => {
+  const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const aura = document.createElement('div');
+  aura.className = 'cursor-aura'; aura.setAttribute('aria-hidden', 'true');
+  document.body.append(aura);
+  let frame = 0, x = 0, y = 0;
+  const hide = () => aura.classList.remove('active');
+  window.addEventListener('pointermove', event => {
+    if (!enabled.matches || event.pointerType !== 'mouse') { hide(); return; }
+    x = event.clientX; y = event.clientY;
+    aura.classList.add('active');
+    if (!frame) frame = requestAnimationFrame(() => {
+      aura.style.transform = `translate3d(${x - 18}px, ${y - 18}px, 0)`;
+      frame = 0;
+    });
+  }, {passive:true});
+  document.documentElement.addEventListener('pointerleave', hide);
+  window.addEventListener('blur', hide);
+  enabled.addEventListener('change', hide);
+})();
+
+// Decorative pixels never intercept taps; reduced motion keeps the static grit only.
+(() => {
+  const preference = matchMedia('(prefers-reduced-motion: reduce)');
+  let layer;
+  const update = () => {
+    layer?.remove();
+    if (preference.matches) return;
+    layer = document.createElement('div');
+    layer.className = 'horror-pixels';
+    layer.setAttribute('aria-hidden', 'true');
+    for (let n = 0; n < (innerWidth < 621 ? 15 : 32); n++) {
+      const pixel = document.createElement('i');
+      pixel.style.cssText = `--x:${Math.random()*100}%;--y:${Math.random()*100}%;--size:${n%5===0?3:2}px;--duration:${9+Math.random()*12}s;--delay:${-Math.random()*22}s`;
+      layer.append(pixel);
+    }
+    document.body.append(layer);
+  };
+  update();
+  preference.addEventListener('change', update);
+  document.addEventListener('visibilitychange', () => {
+    layer?.getAnimations({subtree:true}).forEach(animation => document.hidden ? animation.pause() : animation.play());
+  });
+})();

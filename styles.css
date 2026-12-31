@@ -1,6 +1,6 @@
 @font-face {
   font-family: 'Creato Display';
-  src: url('assets/CreatoDisplay-Regular.otf') format('opentype');
+  src: url('CreatoDisplay-Regular.otf') format('opentype');
   font-weight: 400;
   font-display: swap;
 }
@@ -185,33 +185,52 @@ h1, h2, .discord-panel h2 { font-family: 'Fredoka', 'Baloo 2', sans-serif; }
 button, input, select, textarea { font-family: inherit; }
 
 .hero-art .brand-eye {
-  background: url('assets/eye.png') center / contain no-repeat;
-  width: clamp(85px, 13vw, 185px);
+  background: url('eye.png') center / contain no-repeat;
+  width: clamp(78px, 11vw, 155px);
   height: auto;
   aspect-ratio: 261 / 219;
   border: 0;
   box-shadow: none;
-  animation: none;
-}
-.hero-art::before { content: none; }
-.hero-art::after {
-  width: clamp(145px, 26vw, 365px);
-  height: auto;
-  aspect-ratio: 610 / 571;
-  background: url('assets/tentacle.png') center / contain no-repeat;
-  border: 0;
-  left: auto;
-  right: -7%;
-  bottom: -9%;
-  opacity: 1;
-  transform: rotate(-12deg);
+  animation: eye-drift 7s ease-in-out infinite alternate;
   pointer-events: none;
 }
+.hero-art .eye-left {
+  top: 12%;
+  left: 5%;
+}
+.hero-art .eye-right {
+  right: 5%;
+  bottom: 14%;
+  width: clamp(70px, 9vw, 125px);
+  transform: rotate(18deg);
+  animation-delay: -3s;
+  animation-duration: 8s;
+}
+@keyframes eye-drift {
+  from { translate: 0 0; rotate: -6deg; }
+  to { translate: 12px -16px; rotate: 8deg; }
+}
+.hero-art::before, .hero-art::after { content: none; }
 .volunteer-hero::after {
-  background: url('assets/eye.png') center / contain no-repeat;
+  background: url('eye.png') center / contain no-repeat;
   border-radius: 0;
 }
 .join-section::before { content: none; }
+#volunteer.join-section::after {
+  content: "";
+  position: absolute;
+  right: 3%;
+  bottom: -6%;
+  width: clamp(145px, 27vw, 420px);
+  aspect-ratio: 610 / 571;
+  background: url('tentacle.png') center / contain no-repeat;
+  transform: rotate(-10deg);
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  #volunteer.join-section { padding-bottom: clamp(160px, 24vw, 220px); }
+  #volunteer.join-section::after { bottom: -4%; }
+}
 .supplied-art {
   display: block;
   width: 100%;
@@ -242,3 +261,126 @@ button, input, select, textarea { font-family: inherit; }
 @media (max-width: 620px) {
   .hero-sticker { width: 130px; opacity: .35; }
 }
+
+/* Monster arcade refresh. The existing content and member colors are retained. */
+
+
+
+
+
+.hero-copy{padding-bottom:70px}
+.hero-copy>.eyebrow{font-size:14px;letter-spacing:.09em}
+.button,.button.bright,.button.outline,.button.dark{position:relative;isolation:isolate;background:transparent;border:0;border-radius:0;box-shadow:none;min-height:80px;padding:22px 34px 29px;justify-content:center;gap:0;color:#211739;font-family:'Fredoka','Creato Display',sans-serif;font-weight:700;font-size:17px;letter-spacing:.015em;text-shadow:0 1px #ffffff40;transition:transform .18s,filter .18s}
+.button::before{content:"";position:absolute;inset:0;z-index:-1;background:url('arcade-button.svg') center/100% 100% no-repeat}
+.button.outline::before{filter:none;background-image:url('arcade-button-lilac.svg')}
+.button.dark::before{filter:none}
+.button::after{content:none!important}
+.button:hover{transform:translateY(-3px) rotate(-1deg);filter:brightness(1.1);box-shadow:none}
+.button:active{transform:translateY(4px);filter:brightness(.95)}
+.button-row{gap:12px;margin-top:32px}
+
+
+
+
+
+.art-label{font-size:13px;letter-spacing:.07em}
+.eyebrow{font-size:14px;letter-spacing:.08em}
+.site-header nav a,.header-social,.text-link{font-size:15px}
+.feature-card{border-radius:34px 14px 34px 14px;box-shadow:6px 7px 0 #9e48c755;transition:transform .25s}
+.feature-card:nth-child(2){border-radius:14px 34px 14px 34px}
+.feature-card:hover{transform:translateY(-6px) rotate(-1deg)}
+.feature-card>span:first-child{font-size:14px;letter-spacing:.04em}
+.social-card{border-radius:24px 24px 24px 6px}.social-card:nth-child(even){border-radius:24px 24px 6px 24px}
+.social-card>span:nth-child(2){font-size:14px;letter-spacing:.04em}.social-card small{font-size:14px}
+.text-link:hover{transform:translateY(-2px)}
+.marquee:hover .marquee-track,.marquee:focus-within .marquee-track{animation-play-state:paused}
+.hero-index,.member-number,.arrow{display:none}
+@media(max-width:620px){.button{min-height:73px;padding:20px 27px 26px;font-size:16px}.hero-copy{padding-bottom:25px}.hero-art{min-height:355px}.art-label{bottom:0;font-size:11px}.hero-copy>.eyebrow{font-size:12px}.button-row{gap:8px}}
+@media(prefers-reduced-motion:reduce){.monster-whisper,.brand-eye,.feature-card,.button{transition:none!important}.button:hover,.feature-card:hover{transform:none}}
+
+/* Millionth-visitor invitation: vintage web prize ad in Monsta's palette. */
+.discord-panel{max-width:540px;max-height:calc(100dvh - 32px);overflow:auto;padding:0;border:7px solid var(--violet);border-radius:3px;background:var(--cream);color:var(--ink);box-shadow:0 0 0 2px var(--lilac),10px 10px 0 #10092199}
+.discord-panel:before{content:none}
+.discord-panel .discord-close{position:sticky;float:right;top:6px;right:6px;margin:6px 6px -42px 0;width:34px;height:34px;background:var(--ink);color:var(--cream);border:2px solid var(--lilac);border-radius:2px;font:26px/1 sans-serif}
+.winner-border{padding:5px 36px 5px 8px;background:var(--ink);color:var(--lilac);font:italic bold 14px Georgia,serif;white-space:nowrap;overflow:hidden}
+.winner-copy{padding:18px 16px 12px;background:linear-gradient(135deg,#ef58e50b,transparent 60%)}
+.discord-panel .winner-rainbow{margin:0 0 8px;font:italic bold clamp(23px,5.5vw,39px)/1.15 Georgia,serif;letter-spacing:-.06em;-webkit-text-stroke:0;text-shadow:none;background:linear-gradient(90deg,#d52a72,#a554cf,#426ac4,#267853,#aa790b,#d85b35,#d52a72);background-size:250% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:winnerRainbow 3s linear infinite,winnerWiggle 2s ease-in-out infinite}
+.discord-panel .winner-won{margin:0 -7px 10px;padding:2px 8px;background:#b6f7b8;color:var(--ink);font:italic 900 clamp(44px,10vw,72px)/1.05 Arial,sans-serif;letter-spacing:-.06em;transform:rotate(-2deg)}
+.discord-panel .winner-joke{margin:12px 0;font:clamp(24px,6vw,36px)/1.1 Arial,sans-serif;letter-spacing:-.06em}
+.winner-joke strong{color:var(--cream);background:var(--pink);padding:0 4px;font-style:italic;text-decoration:underline;text-decoration-thickness:3px}
+.discord-panel .winner-visitor{margin:14px 0;font:italic clamp(20px,5vw,29px)/1.15 Georgia,serif}
+.winner-visitor strong{color:#7742a8;text-decoration:underline;text-decoration-color:var(--pink)}
+.discord-panel .winner-access{margin:16px 0 0;font-size:clamp(13px,3.5vw,18px);font-weight:800;line-height:1.35}
+.winner-access strong{font-size:1.6em;background:var(--lilac);padding:0 5px}
+.winner-arrow{display:block;color:#7751ab;font:bold 38px/1.1 Arial,sans-serif}
+.winner-join{display:block;width:fit-content;max-width:100%;margin:0 auto;padding:9px 22px;background:var(--pink);color:var(--ink);border:3px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--lilac);font:900 clamp(30px,8vw,48px)/1 Arial,sans-serif;letter-spacing:-.06em;transition:transform .2s}
+.winner-join:hover{transform:rotate(-3deg) scale(1.03);background:#b6f7b8}
+.discord-panel .winner-threat{margin:16px 0 0;font-size:16px;line-height:1.4}.winner-threat em{font-family:Georgia,serif}.winner-threat strong{color:#7742a8;letter-spacing:.02em}
+.discord-panel .discord-later{margin:9px auto 0;font-size:12px}
+@keyframes winnerRainbow{to{background-position:100% 50%}}
+@keyframes winnerWiggle{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){.discord-panel .winner-rainbow{animation:none;color:#7742a8;background:none}.winner-join{transition:none}}
+@media(max-width:380px){.winner-copy{padding:16px 10px 10px}.discord-modal{padding:10px}.discord-panel{max-height:calc(100dvh - 20px)}.winner-border{font-size:12px}}
+
+/* Local body and invitation fonts; existing display headings stay intact. */
+@font-face{font-family:'Digital Strip';src:url('digistrip.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Digital Strip';src:url('digistrip_b.ttf') format('truetype');font-weight:700 900;font-display:swap}
+@font-face{font-family:'Digital Strip';src:url('digistrip_i.ttf') format('truetype');font-style:italic;font-display:swap}
+@font-face{font-family:'LDF Comic Sans';src:url('Ldfcomicsans-jj7l.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'LDF Comic Sans';src:url('Ldfcomicsansbold-zgma.ttf') format('truetype');font-weight:700 900;font-display:swap}
+body,.button,.button.bright,.button.outline,.button.dark,.marquee,.bio-quote,.staff-nameplate,.loader-core p,.hero-sticker small{font-family:'Digital Strip',sans-serif}
+.discord-panel,.discord-panel *{font-family:'LDF Comic Sans','Comic Sans MS',cursive!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.hero-copy,.page-hero>div,.section>div,.footer-lead>div{min-width:0}
+p,dd,.staff-nameplate,.role-card,.social-card small{overflow-wrap:anywhere}
+.member-bio{overflow-y:auto;overscroll-behavior:contain}
+.discord-panel{overscroll-behavior:contain}
+.cursor-aura{display:none;position:fixed;left:0;top:0;width:150px;height:150px;border-radius:50%;pointer-events:none;z-index:8999;opacity:0;background:radial-gradient(circle,hsl(var(--aura-hue,300) 100% 75% / .38),hsl(calc(var(--aura-hue,300) + 65) 100% 65% / .18) 38%,transparent 70%);transition:opacity .25s;will-change:transform}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.cursor-aura{display:block}.cursor-aura.active{opacity:1}}
+@media(max-width:1150px){.site-header{gap:14px}.site-header nav{gap:12px}.site-header nav a{font-size:12px}.brand{min-width:150px}}
+@media(max-width:900px){.site-header nav a{font-size:16px;min-height:48px}.menu-toggle{flex-shrink:0;min-width:44px;min-height:44px}.menu-toggle::before{content:'☰';color:white;font:28px/1 sans-serif}.menu-toggle[aria-expanded=true]::before{content:'×'}.site-header nav{max-height:calc(100dvh - 74px);overflow-y:auto}.hero{min-height:0}.hero-copy{padding-inline:24px}.section-head .text-link{white-space:normal}}
+@media(max-width:620px){
+ .section{padding:54px 20px}.hero-copy{padding-top:48px}.hero-copy>.eyebrow{line-height:1.7;letter-spacing:.035em}
+ .hero-title{font-size:clamp(40px,11.5vw,72px)!important}.page-hero h1{font-size:clamp(40px,11.5vw,72px)}
+ h2{font-size:clamp(32px,9vw,48px);overflow-wrap:anywhere}.footer-lead h2{font-size:clamp(40px,11.5vw,68px)}
+ .button-row{display:grid;grid-template-columns:minmax(0,1fr);max-width:360px}.button,.button.bright,.button.outline,.button.dark{width:100%;max-width:100%;font-size:14px;padding:20px 20px 26px;line-height:1.4}
+ .feature-card{padding:24px;min-height:320px}.feature-card strong{font-size:clamp(46px,14vw,70px)}
+ .social-card{min-width:0;padding:24px}.social-card strong{font-size:clamp(24px,8vw,36px)}
+ .filter{min-height:44px;padding:12px 14px}.bio-social a,.footer-connect a,.footer-bottom nav a{min-height:44px;display:inline-flex;align-items:center}
+ .member-close{width:44px;height:44px}.staff-nameplate{gap:8px;flex-wrap:wrap}.archive-item{padding:20px}.calendar-frame{height:510px}
+ .discord-modal{padding:12px}.discord-panel{max-width:100%;max-height:calc(100dvh - 24px);border-width:4px}.discord-panel .discord-close{width:44px;height:44px;margin-bottom:-50px;z-index:5}
+ .winner-copy{padding:22px 12px 16px}.discord-panel .winner-rainbow{font-size:clamp(18px,5.3vw,30px);letter-spacing:-.045em;overflow-wrap:anywhere}.discord-panel .winner-won{font-size:clamp(34px,10vw,60px)}.discord-panel .discord-later{min-height:44px;font-size:14px}.winner-join{min-height:48px}
+}
+@media(hover:none){.member-card:not(.is-open):hover .member-bio{opacity:0;visibility:hidden;transform:translateY(15px)}}
+
+/* Quiet desktop cursor ring. */
+.cursor-aura{width:36px;height:36px;background:none;border:1.5px solid #9cde9d;box-shadow:none}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.cursor-aura.active{opacity:.65}}
+
+/* Haunted paper, neon edges, and quiet green digital debris. */
+body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;background:url('paper-grit.svg') repeat;opacity:.15}
+.horror-pixels{position:fixed;inset:0;overflow:hidden;z-index:81;pointer-events:none;contain:strict}
+.horror-pixels i{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);background:#a5ed91;box-shadow:0 0 5px #9eea8c55;opacity:0;animation:pixel-drift var(--duration) steps(16,end) var(--delay) infinite}
+@keyframes pixel-drift{0%,100%{opacity:0;transform:translate(0,24px)}12%,72%{opacity:.35}48%{transform:translate(12px,-28px)}49%{transform:translate(-6px,-25px);opacity:.58}85%{transform:translate(18px,-70px);opacity:.15}}
+.feature-card,.news-tile,.social-card,.archive-item{--edge-glow:#a759ee; border:1px solid #c5b8ff88;box-shadow:0 0 5px #c5b8ff25,0 0 23px color-mix(in srgb,var(--edge-glow) 23%,transparent),inset 0 0 16px #c5b8ff0d;transition:box-shadow .25s,transform .25s,border-color .25s}
+.feature-pink,.social-card:nth-child(even){--edge-glow:#ef58e5}
+.feature-pink{border-color:#ffb4f29c}
+.feature-card:hover,.feature-card:focus-visible,.news-tile:hover,.social-card:hover,.archive-item:hover{border-color:#c5b8ff;box-shadow:0 0 8px #c5b8ff55,0 0 30px color-mix(in srgb,var(--edge-glow) 35%,transparent),inset 0 0 18px #c5b8ff16}
+/* Blend the rectangular artwork into its card on Safari as well as desktop. */
+.feature-symbol{mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse,#000 38%,transparent 72%);mask-image:radial-gradient(ellipse,#000 38%,transparent 72%)}
+.hero-sticker img,.portrait-placeholder img{-webkit-mask-image:radial-gradient(ellipse,#000 38%,transparent 73%);mask-image:radial-gradient(ellipse,#000 38%,transparent 73%)}
+.split-intro{margin:42px clamp(12px,2.6vw,44px);padding:clamp(64px,7vw,110px) clamp(24px,5vw,80px);position:relative;isolation:isolate;background-color:#fcfaf6;background-image:url('edge-stains.svg'),url('paper-grit.svg'),repeating-linear-gradient(0deg,transparent 0 31px,#806d9220 32px,transparent 33px);background-size:100% 100%,450px 450px,auto;border:1px solid #d4c9bb;box-shadow:2px 7px 0 #08050f66,0 16px 32px #0005;border-radius:3px 8px 5px 2px}
+.split-intro::before,.split-intro::after{content:"";position:absolute;top:-16px;width:clamp(65px,10vw,125px);height:34px;background:linear-gradient(110deg,#d3d6b7b8,#f2e9c9b8 50%,#c8ccafb0);border:1px solid #fff4;box-shadow:0 2px 3px #0002;pointer-events:none;z-index:2;bottom:auto;right:auto}
+.split-intro::before{left:8%;transform:rotate(-9deg)}
+.split-intro::after{right:8%;left:auto;transform:rotate(8deg)}
+.discord-panel{position:relative;background:#fcfaf6;overflow:visible;border:3px solid #d4c9bb;box-shadow:0 0 0 1px #c5b8ff77,0 0 24px #a759ee44,7px 12px 0 #10092199;max-height:calc(100dvh - 56px)}
+.discord-panel::before{content:"";display:block;position:absolute;top:-17px;left:calc(50% - 55px);width:110px;height:32px;background:#e7dfb9bd;border:1px solid #fff5;transform:rotate(-6deg);z-index:6;pointer-events:none;box-shadow:0 2px 3px #0002}
+.winner-copy{background-image:url('edge-stains.svg'),url('paper-grit.svg'),repeating-linear-gradient(0deg,transparent 0 31px,#806d9214 32px,transparent 33px);background-size:100% 100%,400px 400px,auto}
+.discord-panel{overflow-y:auto;overflow-x:hidden}
+.discord-panel,.discord-panel *{font-family:'LDF Comic Sans','Comic Sans MS',sans-serif!important}
+.widget-shell{min-width:0;max-width:100%;padding:clamp(12px,2vw,24px);border:1px solid #c5b8ff77;border-radius:12px;background:#211739;box-shadow:0 0 22px #a759ee24;color:#fcf9f5;color-scheme:dark;overflow:hidden}
+.status-widget{margin-bottom:30px}.chat-widget{margin-top:32px}
+ws-widget{display:block;width:100%;max-width:100%;min-width:0}
+.widget-shell iframe{display:block;width:100%;max-width:100%;border:0}
+@media(max-width:620px){.split-intro{padding:58px 22px;gap:28px}.split-intro::before,.split-intro::after{height:28px;top:-13px}.feature-symbol{width:clamp(125px,42vw,190px);right:1%;top:10%}.feature-card{box-shadow:0 0 17px #a759ee35;min-height:300px}.feature-card strong{font-size:clamp(40px,12.5vw,65px);letter-spacing:-.065em}.member-visual{height:auto;aspect-ratio:4/5}.member-toggle{min-height:100%;position:absolute;inset:0}.discord-panel{max-height:calc(100dvh - 40px);width:min(540px,100%)}.discord-modal{padding:20px 12px}.winner-copy{padding-top:24px}.widget-shell{padding:10px}.status-widget{margin-bottom:24px}}
+@media(prefers-reduced-motion:reduce){.horror-pixels{display:none}}
