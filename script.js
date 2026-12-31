@@ -253,27 +253,3 @@ if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-mot
   window.addEventListener('blur', hide);
   enabled.addEventListener('change', hide);
 })();
-
-// Decorative pixels never intercept taps; reduced motion keeps the static grit only.
-(() => {
-  const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  let layer;
-  const update = () => {
-    layer?.remove();
-    if (preference.matches) return;
-    layer = document.createElement('div');
-    layer.className = 'horror-pixels';
-    layer.setAttribute('aria-hidden', 'true');
-    for (let n = 0; n < (innerWidth < 621 ? 15 : 32); n++) {
-      const pixel = document.createElement('i');
-      pixel.style.cssText = `--x:${Math.random()*100}%;--y:${Math.random()*100}%;--size:${n%5===0?3:2}px;--duration:${9+Math.random()*12}s;--delay:${-Math.random()*22}s`;
-      layer.append(pixel);
-    }
-    document.body.append(layer);
-  };
-  update();
-  preference.addEventListener('change', update);
-  document.addEventListener('visibilitychange', () => {
-    layer?.getAnimations({subtree:true}).forEach(animation => document.hidden ? animation.pause() : animation.play());
-  });
-})();

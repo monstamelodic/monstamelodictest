@@ -328,7 +328,7 @@ button, input, select, textarea { font-family: inherit; }
 @font-face{font-family:'Digital Strip';src:url('digistrip_i.ttf') format('truetype');font-style:italic;font-display:swap}
 @font-face{font-family:'LDF Comic Sans';src:url('Ldfcomicsans-jj7l.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:'LDF Comic Sans';src:url('Ldfcomicsansbold-zgma.ttf') format('truetype');font-weight:700 900;font-display:swap}
-body,.button,.button.bright,.button.outline,.button.dark,.marquee,.bio-quote,.staff-nameplate,.loader-core p,.hero-sticker small{font-family:'Digital Strip',sans-serif}
+
 .discord-panel,.discord-panel *{font-family:'LDF Comic Sans','Comic Sans MS',cursive!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .hero-copy,.page-hero>div,.section>div,.footer-lead>div{min-width:0}
@@ -359,9 +359,9 @@ p,dd,.staff-nameplate,.role-card,.social-card small{overflow-wrap:anywhere}
 
 /* Haunted paper, neon edges, and quiet green digital debris. */
 body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;background:url('paper-grit.svg') repeat;opacity:.15}
-.horror-pixels{position:fixed;inset:0;overflow:hidden;z-index:81;pointer-events:none;contain:strict}
-.horror-pixels i{position:absolute;left:var(--x);top:var(--y);width:var(--size);height:var(--size);background:#a5ed91;box-shadow:0 0 5px #9eea8c55;opacity:0;animation:pixel-drift var(--duration) steps(16,end) var(--delay) infinite}
-@keyframes pixel-drift{0%,100%{opacity:0;transform:translate(0,24px)}12%,72%{opacity:.35}48%{transform:translate(12px,-28px)}49%{transform:translate(-6px,-25px);opacity:.58}85%{transform:translate(18px,-70px);opacity:.15}}
+
+
+
 .feature-card,.news-tile,.social-card,.archive-item{--edge-glow:#a759ee; border:1px solid #c5b8ff88;box-shadow:0 0 5px #c5b8ff25,0 0 23px color-mix(in srgb,var(--edge-glow) 23%,transparent),inset 0 0 16px #c5b8ff0d;transition:box-shadow .25s,transform .25s,border-color .25s}
 .feature-pink,.social-card:nth-child(even){--edge-glow:#ef58e5}
 .feature-pink{border-color:#ffb4f29c}
@@ -383,4 +383,14 @@ body::after{content:"";position:fixed;inset:0;z-index:80;pointer-events:none;bac
 ws-widget{display:block;width:100%;max-width:100%;min-width:0}
 .widget-shell iframe{display:block;width:100%;max-width:100%;border:0}
 @media(max-width:620px){.split-intro{padding:58px 22px;gap:28px}.split-intro::before,.split-intro::after{height:28px;top:-13px}.feature-symbol{width:clamp(125px,42vw,190px);right:1%;top:10%}.feature-card{box-shadow:0 0 17px #a759ee35;min-height:300px}.feature-card strong{font-size:clamp(40px,12.5vw,65px);letter-spacing:-.065em}.member-visual{height:auto;aspect-ratio:4/5}.member-toggle{min-height:100%;position:absolute;inset:0}.discord-panel{max-height:calc(100dvh - 40px);width:min(540px,100%)}.discord-modal{padding:20px 12px}.winner-copy{padding-top:24px}.widget-shell{padding:10px}.status-widget{margin-bottom:24px}}
-@media(prefers-reduced-motion:reduce){.horror-pixels{display:none}}
+
+
+/* Restore the original site typography; Comic Sans is scoped to the invitation. */
+body{font-family:'Creato Display',sans-serif}
+/* The supplied notebook image is used directly, with a pale wash for legibility. */
+.split-intro{background-color:#fcf9f5;background-image:linear-gradient(#fffaf5b8,#fffaf5b8),url('notebook-paper.webp');background-size:100% 100%,100% 100%;background-repeat:no-repeat;border-color:#cbbdab}
+.winner-copy{background-image:linear-gradient(#fffaf5c9,#fffaf5c9),url('notebook-paper.webp');background-size:100% 100%,100% 100%;background-repeat:no-repeat}
+/* Override the provider's initial zero-sized iframe host before it reports its size. */
+.chat-widget ws-widget[data-embed="iframe"]{display:block;width:100%;height:520px;max-width:100%}
+.chat-widget ws-widget iframe{width:100%;height:100%;display:block;border:0}
+@media(max-width:620px){.chat-widget ws-widget[data-embed="iframe"]{height:480px}}
